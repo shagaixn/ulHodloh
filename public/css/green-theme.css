@@ -1,0 +1,45 @@
+/* Minimal green theme overrides */
+:root{
+  --primary:#1b8a3e;
+  --primary-dark:#166f30;
+  --text:#24323f;
+}
+
+.btn-primary{
+  background-color:var(--primary) !important;
+  border-color:var(--primary) !important;
+  color:#fff !important;
+}
+
+.btn-primary:hover{
+  background-color:var(--primary-dark) !important;
+  border-color:var(--primary-dark) !important;
+}
+
+.heading, .site-nav .logo{
+  color:var(--primary) !important;
+}
+
+.property-item{
+  border:1px solid #e6f3ea;
+  box-shadow:0 2px 6px rgba(27,138,62,0.06);
+  border-radius:6px;
+  overflow:hidden;
+  background:#fff;
+}
+
+.property-item .price span{
+  background:linear-gradient(90deg,var(--primary),var(--primary-dark));
+  color:#fff;
+  padding:6px 10px;
+  border-radius:4px;
+}
+
+.property-content .caption{ color: #6b7280; }
+
+/* Small adjustments for filters */
+.form-control{ border-radius:4px; }
+
+@media (max-width:768px){
+  .property-slider .property-item{ margin-bottom:1rem; }
+}
