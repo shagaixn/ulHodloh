@@ -1,25 +1,23 @@
+{{-- 
+	Үл хөдлөх хөрөнгийн жагсаалтын хуудас
+	Properties listing page - Shows all properties with search and filter functionality
+--}}
 @extends('master.master')
 
+{{-- Hero хэсэг - Slider ба хайлтын форм - Hero section with slider and search form --}}
 @section('hero')
 <div class="hero">
+    {{-- Арын зургийн slider - Background image slider --}}
     <div class="hero-slide">
-        <div
-          class="img overlay"
-          style="background-image: url('images/hero_bg_3.jpg')"
-        ></div>
-        <div
-          class="img overlay"
-          style="background-image: url('images/hero_bg_2.jpg')"
-        ></div>
-        <div
-          class="img overlay"
-          style="background-image: url('images/hero_bg_1.jpg')"
-        ></div>
+        <div class="img overlay" style="background-image: url('{{ asset('images/hero_bg_3.jpg') }}')"></div>
+        <div class="img overlay" style="background-image: url('{{ asset('images/hero_bg_2.jpg') }}')"></div>
+        <div class="img overlay" style="background-image: url('{{ asset('images/hero_bg_1.jpg') }}')"></div>
     </div>
 
     <div class="container">
         <div class="row justify-content-center align-items-center">
             <div class="col-lg-10">
+                {{-- Гарчиг - Page title --}}
                 <h1 class="heading text-white text-center mb-4" data-aos="fade-up">
                     Алдартай өмч
                 </h1>
@@ -27,8 +25,11 @@
                     Та мөрөөдлийн үл хөдлөх хөрөнгийг олоорой
                 </p>
                 
+                {{-- Хайлтын контейнер - Search container --}}
                 <div class="search-container" data-aos="fade-up" data-aos-delay="200">
+                    {{-- Хайлтын форм - Search form --}}
                     <form action="{{ route('properties.index') }}" method="GET" class="search-form">
+                        {{-- Хайлтын талбар - Search field --}}
                         <div class="form-group-search">
                             <label for="search">Хайх</label>
                             <input 
@@ -41,6 +42,7 @@
                             >
                         </div>
 
+                        {{-- Хот сонгох - City selector --}}
                         <div class="form-group-search">
                             <label for="city">Хот</label>
                             <select name="city" id="city" class="form-control-search">
@@ -51,6 +53,7 @@
                             </select>
                         </div>
 
+                        {{-- Төрөл сонгох - Property type selector --}}
                         <div class="form-group-search">
                             <label for="property_type">Төрөл</label>
                             <select name="property_type" id="property_type" class="form-control-search">
@@ -62,6 +65,7 @@
                             </select>
                         </div>
 
+                        {{-- Төлөв сонгох - Status selector --}}
                         <div class="form-group-search">
                             <label for="status">Төлөв</label>
                             <select name="status" id="status" class="form-control-search">
@@ -71,6 +75,7 @@
                             </select>
                         </div>
 
+                        {{-- Хайх товч - Search button --}}
                         <button type="submit" class="btn-search">
                             <i class="fas fa-search"></i> Шүүх
                         </button>
@@ -396,19 +401,26 @@
 </style>
 @endpush
 
+{{-- Үндсэн контент хэсэг - Main content section --}}
 @section('content')
 <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
+    {{-- Үр дүнг шалгах - Check if properties exist --}}
     @if(isset($properties) && $properties->count() > 0)
+        {{-- Үр дүнгийн толгой - Results header --}}
         <div class="results-header">
             <div class="results-count">
                 <i class="fas fa-home"></i> {{ $properties->total() }} зар олдлоо
             </div>
         </div>
 
+        {{-- Үл хөдлөх хөрөнгийн grid - Properties grid --}}
         <div class="properties-grid">
+            {{-- Үл хөдлөх хөрөнгүүдийг давталт хийх - Loop through properties --}}
             @foreach($properties as $property)
                 <div class="property-card">
+                    {{-- Зургийн wrapper холбоос - Image wrapper link --}}
                     <a href="{{ route('properties.show', $property->id) }}" class="property-image-wrapper">
+                        {{-- Зураг эсвэл placeholder - Image or placeholder --}}
                         @if($property->thumbnail)
                             <img src="{{ asset('storage/' . $property->thumbnail) }}" alt="{{ $property->title }}" class="property-image">
                         @else
@@ -417,6 +429,7 @@
                             </div>
                         @endif
                         
+                        {{-- Төлөвийн badge - Status badge --}}
                         <span class="property-badge">
                             @if($property->status == 'for_sale')
                                 Зарах
@@ -428,29 +441,37 @@
                         </span>
                     </a>
 
+                    {{-- Үл хөдлөх хөрөнгийн мэдээлэл - Property information --}}
                     <div class="property-content">
+                        {{-- Үнэ - Price --}}
                         <div class="property-price">₮{{ number_format($property->price, 0, '.', ',') }}</div>
                         
+                        {{-- Гарчиг - Title --}}
                         <h3 class="property-title">
                             <a href="{{ route('properties.show', $property->id) }}">
                                 {{ $property->title }}
                             </a>
                         </h3>
 
+                        {{-- Байршил - Location --}}
                         <div class="property-location">
                             <i class="fas fa-map-marker-alt"></i>
                             {{ $property->city }}, {{ $property->address }}
                         </div>
 
+                        {{-- Техникийн үзүүлэлтүүд - Specifications --}}
                         <div class="property-specs">
+                            {{-- Унтлагын өрөө - Bedrooms --}}
                             <div class="property-spec">
                                 <i class="fas fa-bed"></i>
                                 {{ $property->beds ?? 0 }}
                             </div>
+                            {{-- Ариун цэврийн өрөө - Bathrooms --}}
                             <div class="property-spec">
                                 <i class="fas fa-bath"></i>
                                 {{ $property->baths ?? 0 }}
                             </div>
+                            {{-- Талбай - Area --}}
                             <div class="property-spec">
                                 <i class="fas fa-ruler-combined"></i>
                                 {{ $property->area ?? 0 }} м²
@@ -461,10 +482,12 @@
             @endforeach
         </div>
 
+        {{-- Pagination - Pagination --}}
         <div class="pagination-wrapper">
             {{ $properties->links() }}
         </div>
     @else
+        {{-- Хоосон төлөв - Empty state --}}
         <div class="empty-state">
             <i class="fas fa-search"></i>
             <h3>Зар олдсонгүй</h3>

@@ -1,16 +1,25 @@
+{{-- 
+	Үл хөдлөх хөрөнгийн дэлгэрэнгүй хуудас
+	Property detail page - Shows complete information about a property
+--}}
 @extends('master.master')
 
+{{-- Hero хэсэг - Hero section --}}
 @section('hero')
-  <div class="hero page-inner overlay" style="background-image: url('{{ asset('images/hero_bg_1.jpg') }}')">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-7">
-          <h1 class="heading text-white">{{ $property->title }}</h1>
-          <p class="meta text-white-50"><i class="fas fa-map-marker-alt me-2"></i>{{ $property->city }}, {{ $property->country }}</p>
-        </div>
-      </div>
-    </div>
-  </div>
+	<div class="hero page-inner overlay" style="background-image: url('{{ asset('images/hero_bg_1.jpg') }}')">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-7">
+					{{-- Үл хөдлөх хөрөнгийн гарчиг - Property title --}}
+					<h1 class="heading text-white">{{ $property->title }}</h1>
+					{{-- Байршил - Location --}}
+					<p class="meta text-white-50">
+						<i class="fas fa-map-marker-alt me-2"></i>{{ $property->city }}, {{ $property->country }}
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
 @endsection
 
 @push('styles')
@@ -220,153 +229,173 @@
 </style>
 @endpush
 
+{{-- Үндсэн контент - Main content --}}
 @section('content')
-  <div class="section" style="padding: 60px 0;">
-    <div class="container">
-      <div class="property-detail-container">
-        
-        <!-- Property Image -->
-        <div class="property-image-section">
-          <img src="{{ asset($property->thumbnail ? 'storage/' . $property->thumbnail : 'images/default.jpg') }}" alt="{{ $property->title }}">
-        </div>
+	<div class="section" style="padding: 60px 0;">
+		<div class="container">
+			<div class="property-detail-container">
+				
+				{{-- Үл хөдлөх хөрөнгийн зураг - Property image --}}
+				<div class="property-image-section">
+					<img src="{{ asset($property->thumbnail ? 'storage/' . $property->thumbnail : 'images/default.jpg') }}" 
+						 alt="{{ $property->title }}">
+				</div>
 
-        <div class="property-content">
-          <!-- Main Content -->
-          <div class="property-info-card">
-            <div class="info-section">
-              <h2 class="info-section-title">
-                <i class="fas fa-info-circle"></i>
-                Үндсэн мэдээлэл
-              </h2>
-              
-              <div class="info-grid">
-                <div class="info-item">
-                  <div class="info-label">Хаяг</div>
-                  <div class="info-value">{{ $property->address ?? 'Тодорхойгүй' }}</div>
-                </div>
-                
-                <div class="info-item">
-                  <div class="info-label">Хот</div>
-                  <div class="info-value">{{ $property->city }}</div>
-                </div>
-                
-                <div class="info-item">
-                  <div class="info-label">Улс</div>
-                  <div class="info-value">{{ $property->country }}</div>
-                </div>
-                
-                <div class="info-item">
-                  <div class="info-label">Төрөл</div>
-                  <div class="info-value">{{ ucfirst($property->property_type ?? 'N/A') }}</div>
-                </div>
-                
-                <div class="info-item">
-                  <div class="info-label">Талбай</div>
-                  <div class="info-value">{{ $property->area ?? 'N/A' }} м²</div>
-                </div>
-                
-                <div class="info-item">
-                  <div class="info-label">Унтлагын өрөө</div>
-                  <div class="info-value">{{ $property->beds ?? 0 }}</div>
-                </div>
-                
-                <div class="info-item">
-                  <div class="info-label">Угаалгын өрөө</div>
-                  <div class="info-value">{{ $property->baths ?? 0 }}</div>
-                </div>
-                
-                <div class="info-item">
-                  <div class="info-label">Төлөв</div>
-                  <div class="info-value">
-                    @if($property->status == 'for_sale')
-                      <span class="status-badge status-for-sale">Зарагдах</span>
-                    @elseif($property->status == 'for_rent')
-                      <span class="status-badge status-for-rent">Түрээслэх</span>
-                    @elseif($property->status == 'sold')
-                      <span class="status-badge status-sold">Зарагдсан</span>
-                    @else
-                      <span class="status-badge">{{ $property->status }}</span>
-                    @endif
-                  </div>
-                </div>
-              </div>
-            </div>
+				<div class="property-content">
+					{{-- Үндсэн мэдээлэл - Main content --}}
+					<div class="property-info-card">
+						{{-- Үндсэн мэдээлэл хэсэг - Basic information section --}}
+						<div class="info-section">
+							<h2 class="info-section-title">
+								<i class="fas fa-info-circle"></i>
+								Үндсэн мэдээлэл
+							</h2>
+							
+							{{-- Мэдээллийн grid - Information grid --}}
+							<div class="info-grid">
+								{{-- Хаяг - Address --}}
+								<div class="info-item">
+									<div class="info-label">Хаяг</div>
+									<div class="info-value">{{ $property->address ?? 'Тодорхойгүй' }}</div>
+								</div>
+								
+								{{-- Хот - City --}}
+								<div class="info-item">
+									<div class="info-label">Хот</div>
+									<div class="info-value">{{ $property->city }}</div>
+								</div>
+								
+								{{-- Улс - Country --}}
+								<div class="info-item">
+									<div class="info-label">Улс</div>
+									<div class="info-value">{{ $property->country }}</div>
+								</div>
+								
+								{{-- Төрөл - Property type --}}
+								<div class="info-item">
+									<div class="info-label">Төрөл</div>
+									<div class="info-value">{{ ucfirst($property->property_type ?? 'N/A') }}</div>
+								</div>
+								
+								{{-- Талбай - Area --}}
+								<div class="info-item">
+									<div class="info-label">Талбай</div>
+									<div class="info-value">{{ $property->area ?? 'N/A' }} м²</div>
+								</div>
+								
+								{{-- Унтлагын өрөө - Bedrooms --}}
+								<div class="info-item">
+									<div class="info-label">Унтлагын өрөө</div>
+									<div class="info-value">{{ $property->beds ?? 0 }}</div>
+								</div>
+								
+								{{-- Угаалгын өрөө - Bathrooms --}}
+								<div class="info-item">
+									<div class="info-label">Угаалгын өрөө</div>
+									<div class="info-value">{{ $property->baths ?? 0 }}</div>
+								</div>
+								
+								{{-- Төлөв - Status --}}
+								<div class="info-item">
+									<div class="info-label">Төлөв</div>
+									<div class="info-value">
+										@if($property->status == 'for_sale')
+											<span class="status-badge status-for-sale">Зарагдах</span>
+										@elseif($property->status == 'for_rent')
+											<span class="status-badge status-for-rent">Түрээслэх</span>
+										@elseif($property->status == 'sold')
+											<span class="status-badge status-sold">Зарагдсан</span>
+										@else
+											<span class="status-badge">{{ $property->status }}</span>
+										@endif
+									</div>
+								</div>
+							</div>
+						</div>
 
-            @if($property->description && trim($property->description))
-            <div class="divider"></div>
-            
-            <div class="info-section">
-              <h2 class="info-section-title">
-                <i class="fas fa-align-left"></i>
-                Тайлбар
-              </h2>
-              <div class="description-text">{{ $property->description }}</div>
-            </div>
-            @endif
+						{{-- Тайлбар хэсэг - Description section --}}
+						@if($property->description && trim($property->description))
+						<div class="divider"></div>
+						
+						<div class="info-section">
+							<h2 class="info-section-title">
+								<i class="fas fa-align-left"></i>
+								Тайлбар
+							</h2>
+							<div class="description-text">{{ $property->description }}</div>
+						</div>
+						@endif
 
-            <div class="divider"></div>
+						<div class="divider"></div>
 
-            <a href="{{ route('properties.index') }}" class="btn-back">
-              <i class="fas fa-arrow-left"></i>
-              Буцах
-            </a>
-          </div>
+						{{-- Буцах товч - Back button --}}
+						<a href="{{ route('properties.index') }}" class="btn-back">
+							<i class="fas fa-arrow-left"></i>
+							Буцах
+						</a>
+					</div>
 
-          <!-- Sidebar -->
-          <aside class="property-sidebar-card">
-            <div class="price-tag">₮{{ number_format($property->price) }}</div>
-            <div class="property-meta">
-              <i class="fas fa-user"></i>
-              {{ optional($property->user)->name ?? 'Хэрэглэгч' }}
-            </div>
+					{{-- Хажуугийн баганын мэдээлэл - Sidebar information --}}
+					<aside class="property-sidebar-card">
+						{{-- Үнэ - Price --}}
+						<div class="price-tag">₮{{ number_format($property->price) }}</div>
+						{{-- Эзэмшигчийн нэр - Owner name --}}
+						<div class="property-meta">
+							<i class="fas fa-user"></i>
+							{{ optional($property->user)->name ?? 'Хэрэглэгч' }}
+						</div>
 
-            <div class="divider"></div>
+						<div class="divider"></div>
 
-            <div style="margin-bottom: 20px;">
-              <div class="info-label" style="margin-bottom: 8px;">БАТЛАГДСАН</div>
-              @if($property->approved)
-                <span class="status-badge status-for-sale">
-                  <i class="fas fa-check-circle"></i> Тийм
-                </span>
-              @else
-                <span class="status-badge status-sold">
-                  <i class="fas fa-times-circle"></i> Үгүй
-                </span>
-              @endif
-            </div>
+						{{-- Батлагдсан эсэх - Approval status --}}
+						<div style="margin-bottom: 20px;">
+							<div class="info-label" style="margin-bottom: 8px;">БАТЛАГДСАН</div>
+							@if($property->approved)
+								<span class="status-badge status-for-sale">
+									<i class="fas fa-check-circle"></i> Тийм
+								</span>
+							@else
+								<span class="status-badge status-sold">
+									<i class="fas fa-times-circle"></i> Үгүй
+								</span>
+							@endif
+						</div>
 
-            @if($property->building_floor || $property->total_floors)
-            <div style="margin-bottom: 15px;">
-              <div class="info-label" style="margin-bottom: 8px;">ДАВХАР</div>
-              <div class="info-value">{{ $property->building_floor ?? 'N/A' }} / {{ $property->total_floors ?? 'N/A' }}</div>
-            </div>
-            @endif
+						{{-- Давхарын мэдээлэл - Floor information --}}
+						@if($property->building_floor || $property->total_floors)
+						<div style="margin-bottom: 15px;">
+							<div class="info-label" style="margin-bottom: 8px;">ДАВХАР</div>
+							<div class="info-value">{{ $property->building_floor ?? 'N/A' }} / {{ $property->total_floors ?? 'N/A' }}</div>
+						</div>
+						@endif
 
-            @if($property->usage_type)
-            <div style="margin-bottom: 15px;">
-              <div class="info-label" style="margin-bottom: 8px;">АШИГЛАЛТАНД ОРСОН ОН</div>
-              <div class="info-value">{{ $property->usage_type }}</div>
-            </div>
-            @endif
+						{{-- Ашиглалтанд орсон он - Year built --}}
+						@if($property->usage_type)
+						<div style="margin-bottom: 15px;">
+							<div class="info-label" style="margin-bottom: 8px;">АШИГЛАЛТАНД ОРСОН ОН</div>
+							<div class="info-value">{{ $property->usage_type }}</div>
+						</div>
+						@endif
 
-            @if($property->building_status)
-            <div style="margin-bottom: 15px;">
-              <div class="info-label" style="margin-bottom: 8px;">БАРИЛГЫН ЯВЦ</div>
-              <div class="info-value">
-                @if($property->building_status == 'operational')
-                  Ашиглалтад орсон
-                @elseif($property->building_status == 'under_construction')
-                  Ашиглалтад ороогүй
-                @else
-                  {{ $property->building_status }}
-                @endif
-              </div>
-            </div>
-            @endif
-          </aside>
-        </div>
+						{{-- Барилгын явц - Building status --}}
+						@if($property->building_status)
+						<div style="margin-bottom: 15px;">
+							<div class="info-label" style="margin-bottom: 8px;">БАРИЛГЫН ЯВЦ</div>
+							<div class="info-value">
+								@if($property->building_status == 'operational')
+									Ашиглалтад орсон
+								@elseif($property->building_status == 'under_construction')
+									Ашиглалтад ороогүй
+								@else
+									{{ $property->building_status }}
+								@endif
+							</div>
+						</div>
+						@endif
+					</aside>
+				</div>
 
-      </div>
-    </div>
-  </div>
+			</div>
+		</div>
+	</div>
 @endsection

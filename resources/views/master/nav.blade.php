@@ -2,7 +2,7 @@
   <div class="container">
     <div class="menu-bg-wrap">
       <div class="site-navigation">
-        <a href="{{ route('properties.index') }}" class="logo m-0 float-start">MONA</a>
+        <a href="{{ route('properties.index') }}" class="logo m-0 float-start">Dream Home MN</a>
 
         <ul class="js-clone-nav d-none d-lg-inline-block text-start site-menu float-end">
           <!-- Нүүр -->

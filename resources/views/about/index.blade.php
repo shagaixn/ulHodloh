@@ -1,5 +1,10 @@
+{{-- 
+	Бидний тухай хуудас
+	About us page - Information about the company and team
+--}}
 @extends('master.master')
 
+{{-- CSS styles хэсэг - Custom styles section --}}
 @push('styles')
 <style>
     :root {

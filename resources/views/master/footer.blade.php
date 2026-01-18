@@ -3,13 +3,13 @@
         <div class="row">
           <div class="col-lg-4">
             <div class="widget">
-              <h3>Холбоо</h3>
-              <address>УБ БЗД-27р ХОРОО</address>
+              <h3>Холбоо барих</h3>
+              <address>УБ, Сүхбаатар дүүрэг<br>Бага тойруу-44, 3 давхар</address>
               <ul class="list-unstyled links">
-                <li><a href="tel://11234567890">+976-86858186</a></li>
-                <li><a href="tel://11234567890">+976-86858186</a></li>
+                <li><a href="tel:+97670007000">+976 7000-7000</a></li>
+                <li><a href="tel:+97670007001">+976 7000-7001</a></li>
                 <li>
-                  <a href="mailto:info@mydomain.com">mona@gmail.com</a>
+                  <a href="mailto:info@dreamhome.mn">info@dreamhome.mn</a>
                 </li>
               </ul>
             </div>
@@ -83,8 +83,8 @@
               <script>
                 document.write(new Date().getFullYear());
               </script>
-              . Бүх эрх хуулиар хамгаалагдсан. &mdash; Загварчилсан, MONA
-              <a href="https://www.facebook.com/monh.erdene.14019">MONA</a>
+              . Бүх эрх хуулиар хамгаалагдсан. &mdash; Dream Home MN
+              <a href="{{ route('properties.index') }}">Мөрөөдлийн гэр</a>
               <!-- License information: https://untree.co/license/ -->
             </p>
           </div>

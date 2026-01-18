@@ -1,17 +1,23 @@
+{{-- 
+	Үл хөдлөх хөрөнгө үүсгэх хуудас
+	Property create page - Form to add new property
+--}}
 @extends('master.master')
 
+{{-- Hero хэсэг - Hero section --}}
 @section('hero')
-  <div class="hero page-inner overlay" style="background-image: url('{{ asset('images/hero_bg_1.jpg') }}')">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-7">
-          <h1 class="heading text-white">Үл хөдлөхөө байршуул</h1>
-        </div>
-      </div>
-    </div>
-  </div>
+	<div class="hero page-inner overlay" style="background-image: url('{{ asset('images/hero_bg_1.jpg') }}')">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-7">
+					<h1 class="heading text-white">Үл хөдлөхөө байршуул</h1>
+				</div>
+			</div>
+		</div>
+	</div>
 @endsection
 
+{{-- Styles section - Формын дизайн --}}
 @push('styles')
 <style>
   :root {
@@ -344,16 +350,20 @@
 </style>
 @endpush
 
+{{-- Үндсэн контент - Main content --}}
 @section('content')
   <div class="section" style="padding: 60px 0;">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-10">
+          {{-- Формын контейнер - Form container --}}
           <div class="property-form-container">
+            {{-- Гарчиг - Header --}}
             <div class="property-form-header">
               <h2>Үл хөдлөх хөрөнгө нэмэх</h2>
             </div>
 
+            {{-- Алдааны мэдэгдэл - Error messages --}}
             @if($errors->any())
               <div class="alert alert-danger mb-4">
                 <h6 class="mb-2"><strong>Алдаа гарлаа:</strong></h6>
@@ -365,20 +375,23 @@
               </div>
             @endif
 
+            {{-- Үл хөдлөх хөрөнгийн форм - Property form --}}
             <form action="{{ route('properties.store') }}" method="POST" enctype="multipart/form-data">
               @csrf
               
-              <!-- Үндсэн мэдээлэл -->
+              {{-- Үндсэн мэдээлэл хэсэг - Basic information section --}}
               <div class="form-section">
                 <h5 class="form-section-title"><i class="fas fa-info-circle"></i> Үндсэн мэдээлэл</h5>
                 
                 <div class="row g-3">
+                  {{-- Гарчиг талбар - Title field --}}
                   <div class="col-md-12">
                     <label class="form-label required-field">Зарах гарчиг</label>
                     <input type="text" name="title" class="form-control" value="{{ old('title') }}" required placeholder="Жишээ: 2 өрөө орон сууц, Сүхбаатар дүүрэг">
                     <small class="text-muted">80 тэмдэгт хэтрэхгүй байх</small>
                   </div>
 
+                  {{-- Төлөв - Status field --}}
                   <div class="col-md-6">
                     <label class="form-label">Төлөв</label>
                     <select name="status" class="form-control">
@@ -389,6 +402,7 @@
                     </select>
                   </div>
 
+                  {{-- Төрөл - Property type field --}}
                   <div class="col-md-6">
                     <label class="form-label">Төрөл</label>
                     <select name="property_type" class="form-control">
@@ -401,6 +415,7 @@
                     </select>
                   </div>
 
+                  {{-- Тайлбар - Description field --}}
                   <div class="col-md-12">
                     <label class="form-label">Тайлбар</label>
                     <textarea name="description" class="form-control" rows="5" placeholder="Үл хөдлөх хөрөнгийн дэлгэрэнгүй мэдээлэл...">{{ old('description') }}</textarea>
@@ -409,7 +424,7 @@
                 </div>
               </div>
 
-              <!-- Барилгын мэдээлэл -->
+              {{-- Барилгын мэдээлэл хэсэг - Building information section --}}
               <div class="form-section">
                 <h5 class="form-section-title"><i class="fas fa-building"></i> Барилгын мэдээлэл</h5>
                 
