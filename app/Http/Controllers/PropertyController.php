@@ -50,7 +50,9 @@ class PropertyController extends Controller
             $query->where('price', '<=', $max);
         }
 
-        $properties = $query->latest()->paginate(12)->withQueryString();
+        // Check if "show all" is requested
+        $perPage = $request->query('show') === 'all' ? $query->count() : 6;
+        $properties = $query->latest()->paginate($perPage)->withQueryString();
 
         return view('properties.index', compact('properties'));
     }

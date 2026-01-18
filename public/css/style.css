@@ -9220,7 +9220,7 @@ textarea.form-control-lg {
         text-decoration: none !important;
         color: rgba(255, 255, 255, 0.5); }
         .site-nav .site-navigation .site-menu > li > a:hover {
-          color: #fff; }
+          color: rgba(255, 255, 255, 0.8); }
       .site-nav .site-navigation .site-menu > li.cta-button a {
         padding: 6px 20px;
         border: 2px solid rgba(0, 0, 0, 0.1);
@@ -9231,7 +9231,7 @@ textarea.form-control-lg {
           background: #00204a;
           border-color: #00204a; }
       .site-nav .site-navigation .site-menu > li.active > a {
-        color: #fff; }
+        color: rgba(255, 255, 255, 0.8); }
     .site-nav .site-navigation .site-menu .has-children {
       position: relative; }
       .site-nav .site-navigation .site-menu .has-children > a {

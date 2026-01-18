@@ -359,11 +359,142 @@
         font-size: 16px;
     }
 
+    /* ==========================================
+       PAGINATION - Хуудаслалт
+       Өмнөх/Дараа товчнууд
+    ========================================== */
     .pagination-wrapper {
         display: flex;
         justify-content: center;
         margin-top: 50px;
         margin-bottom: 50px;
+    }
+
+    .pagination-container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: white;
+        padding: 20px 35px;
+        border-radius: 50px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .pagination-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        font-size: 15px;
+    }
+
+    .pagination-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(13, 93, 93, 0.3);
+        color: white;
+    }
+
+    .pagination-btn.disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        background: var(--bg-light);
+        color: var(--text-light);
+    }
+
+    .pagination-btn.disabled:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .pagination-btn i {
+        font-size: 14px;
+    }
+
+    .pagination-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-dark);
+        min-width: 60px;
+        justify-content: center;
+    }
+
+    .pagination-info .current-page {
+        color: var(--primary-color);
+        font-size: 22px;
+    }
+
+    .pagination-info .separator {
+        color: var(--text-light);
+    }
+
+    .pagination-info .total-pages {
+        color: var(--text-light);
+        font-size: 18px;
+    }
+
+    .btn-all-properties {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        margin-left: 10px;
+        border-left: 2px solid rgba(255,255,255,0.3);
+        padding-left: 25px;
+    }
+
+    .btn-all-properties:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(13, 93, 93, 0.3);
+        color: white;
+    }
+
+    .btn-all-properties i {
+        font-size: 14px;
+    }
+
+    /* Хуудаслах товч - Paginate button */
+    .btn-paginate {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 15px;
+    }
+
+    .btn-paginate:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(13, 93, 93, 0.3);
+        color: white;
+    }
+
+    .btn-paginate i {
+        font-size: 14px;
     }
 
     /* ==========================================
@@ -439,6 +570,34 @@
 
         .results-count {
             font-size: 20px; /* Текст багасгах */
+        }
+
+        /* Pagination mobile */
+        .pagination-container {
+            padding: 15px 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .pagination-btn span,
+        .btn-all-properties span,
+        .btn-paginate span {
+            display: none; /* Текст нуух */
+        }
+
+        .pagination-btn,
+        .btn-all-properties,
+        .btn-paginate {
+            padding: 12px;
+            min-width: 44px;
+            justify-content: center;
+        }
+
+        .btn-all-properties,
+        .btn-paginate {
+            margin-left: 0;
+            padding-left: 12px;
+            border-left: none;
         }
     }
 
@@ -540,9 +699,56 @@
             @endforeach
         </div>
 
-        {{-- Pagination - Pagination --}}
+        {{-- Pagination - Хуудаслалт --}}
         <div class="pagination-wrapper">
-            {{ $properties->links() }}
+            <div class="pagination-container">
+                @if($properties->hasPages())
+                    {{-- Өмнөх товч --}}
+                    @if($properties->onFirstPage())
+                        <button class="pagination-btn disabled" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                            <span>Өмнөх</span>
+                        </button>
+                    @else
+                        <a href="{{ $properties->previousPageUrl() }}" class="pagination-btn">
+                            <i class="fas fa-chevron-left"></i>
+                            <span>Өмнөх</span>
+                        </a>
+                    @endif
+
+                    {{-- Хуудасны мэдээлэл --}}
+                    <div class="pagination-info">
+                        <span class="current-page">{{ $properties->currentPage() }}</span>
+                        <span class="separator">/</span>
+                        <span class="total-pages">{{ $properties->lastPage() }}</span>
+                    </div>
+
+                    {{-- Дараа товч --}}
+                    @if($properties->hasMorePages())
+                        <a href="{{ $properties->nextPageUrl() }}" class="pagination-btn">
+                            <span>Дараа</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    @else
+                        <button class="pagination-btn disabled" disabled>
+                            <span>Дараа</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    @endif
+
+                    {{-- Бүх зар харах --}}
+                    <a href="{{ route('properties.index', ['show' => 'all'] + request()->except('page')) }}" class="btn-all-properties">
+                        <i class="fas fa-th-large"></i>
+                        <span>Бүх зар</span>
+                    </a>
+                @else
+                    {{-- Хуудаслах товч - Бүх зар харагдаж байхад --}}
+                    <a href="{{ route('properties.index', request()->except(['show', 'page'])) }}" class="btn-paginate">
+                        <i class="fas fa-th"></i>
+                        <span>Хуудаслах</span>
+                    </a>
+                @endif
+            </div>
         </div>
     @else
         {{-- Хоосон төлөв - Empty state --}}
