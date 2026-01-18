@@ -19,11 +19,8 @@
             <div class="col-lg-10">
                 {{-- Гарчиг - Page title --}}
                 <h1 class="heading text-white text-center mb-4" data-aos="fade-up">
-                    Алдартай өмч
-                </h1>
-                <p class="text-white text-center mb-4" data-aos="fade-up" data-aos-delay="100">
                     Та мөрөөдлийн үл хөдлөх хөрөнгийг олоорой
-                </p>
+                </h1>
                 
                 {{-- Хайлтын контейнер - Search container --}}
                 <div class="search-container" data-aos="fade-up" data-aos-delay="200">
@@ -369,33 +366,94 @@
         margin-bottom: 50px;
     }
 
+    /* ==========================================
+       RESPONSIVE - Гар утас, таблет дэлгэцүүд
+       Mobile and tablet responsive styles
+    ========================================== */
+    
+    /* Таблет - Tablet (max 1024px) */
     @media (max-width: 1024px) {
         .search-form {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 1fr; /* 2 багана */
         }
 
         .btn-search {
-            grid-column: 1 / -1;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .search-hero h1 {
-            font-size: 32px;
-        }
-
-        .search-form {
-            grid-template-columns: 1fr;
+            grid-column: 1 / -1; /* Бүтэн өргөн */
         }
 
         .properties-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, 1fr); /* 2 багана */
+            gap: 20px;
+        }
+    }
+
+    /* Гар утас - Mobile (max 768px) */
+    @media (max-width: 768px) {
+        .search-hero {
+            padding: 80px 0 60px; /* Зай багасгах */
+        }
+
+        .search-hero h1 {
+            font-size: 28px; /* Текст жижигрүүлэх */
+        }
+
+        .search-hero p {
+            font-size: 16px;
+        }
+
+        .search-container {
+            padding: 20px; /* Зай багасгах */
+        }
+
+        .search-form {
+            grid-template-columns: 1fr; /* 1 багана */
+            gap: 12px;
+        }
+
+        .properties-grid {
+            grid-template-columns: 1fr; /* 1 багана */
+            gap: 20px;
+        }
+
+        .property-image-wrapper {
+            height: 220px; /* Зураг багасгах */
+        }
+
+        .property-content {
+            padding: 20px; /* Padding багасгах */
+        }
+
+        .property-price {
+            font-size: 24px; /* Үнэ багасгах */
+        }
+
+        .property-title {
+            font-size: 18px; /* Гарчиг багасгах */
         }
 
         .results-header {
             flex-direction: column;
             gap: 15px;
             align-items: flex-start;
+        }
+
+        .results-count {
+            font-size: 20px; /* Текст багасгах */
+        }
+    }
+
+    /* Жижиг гар утас - Small mobile (max 480px) */
+    @media (max-width: 480px) {
+        .search-hero h1 {
+            font-size: 24px; /* Илүү жижиг */
+        }
+
+        .property-specs {
+            flex-wrap: wrap; /* Хэвтээ байрлуулах */
+        }
+
+        .btn-search {
+            padding: 14px 20px; /* Том товч - Touch friendly */
         }
     }
 </style>
