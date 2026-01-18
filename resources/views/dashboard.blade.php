@@ -491,7 +491,7 @@
     <div class="dashboard-container">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             
-            <!-- Welcome Card -->
+            <!-- Тавтай морилно уу карт -->
             <div class="welcome-card">
                 <div class="welcome-content">
                     <h1>Тавтай морил, {{ Auth::user()->name }}!</h1>
@@ -499,7 +499,7 @@
                 </div>
             </div>
 
-            <!-- Statistics Cards -->
+            <!-- Статистикийн картууд -->
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-icon">
@@ -534,7 +534,7 @@
                 </div>
             </div>
 
-            <!-- Properties Section -->
+            <!-- Үл хөдлөх хөрөнгийн хэсэг -->
             <div class="section-header">
                 <h2 class="section-title">
                     <i class="fas fa-building"></i>
@@ -562,7 +562,7 @@
                                 <h3 class="property-title">{{ $property->title }}</h3>
                                 
                                 <div class="property-meta">
-                                    <span><i class="fas fa-map-marker-alt"></i> {{ $property->city ?? 'N/A' }}</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> {{ $property->city ?? 'Хот байхгүй' }}</span>
                                     <span><i class="fas fa-bed"></i> {{ $property->beds ?? 0 }} өрөө</span>
                                 </div>
 

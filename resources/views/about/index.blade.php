@@ -256,10 +256,7 @@
               Манай үйлчилгээнд итгэж хандах шалтгаанууд нь: ил тод үнэ, түргэн шийдэл, харилцагчдэд чиглэсэн хандлага юм.
             </p>
             <p class="text-black-50">
-              Enim, nisi labore exercitationem facere cupiditate nobis quod
-              autem veritatis quis minima expedita. Cumque odio illo iusto
-              reiciendis, labore impedit omnis, nihil aut atque, facilis
-              necessitatibus asperiores porro qui nam.
+              Бид харилцагчдын хэрэгцээг ойлгож, хамгийн сайн шийдлийг санал болгохыг эрмэлздэг. Манай баг үргэлж таны өмнөөс ажиллаж, амжилтад хүргэхэд туслах болно.
             </p>
           </div>
         </div>

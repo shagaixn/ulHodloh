@@ -274,13 +274,13 @@
 								{{-- Төрөл - Property type --}}
 								<div class="info-item">
 									<div class="info-label">Төрөл</div>
-									<div class="info-value">{{ ucfirst($property->property_type ?? 'N/A') }}</div>
+									<div class="info-value">{{ ucfirst($property->property_type ?? 'Төрөл байхгүй') }}</div>
 								</div>
 								
 								{{-- Талбай - Area --}}
 								<div class="info-item">
 									<div class="info-label">Талбай</div>
-									<div class="info-value">{{ $property->area ?? 'N/A' }} м²</div>
+									<div class="info-value">{{ $property->area ?? '-' }} м²</div>
 								</div>
 								
 								{{-- Унтлагын өрөө - Bedrooms --}}
@@ -365,7 +365,7 @@
 						@if($property->building_floor || $property->total_floors)
 						<div style="margin-bottom: 15px;">
 							<div class="info-label" style="margin-bottom: 8px;">ДАВХАР</div>
-							<div class="info-value">{{ $property->building_floor ?? 'N/A' }} / {{ $property->total_floors ?? 'N/A' }}</div>
+							<div class="info-value">{{ $property->building_floor ?? '-' }} / {{ $property->total_floors ?? '-' }}</div>
 						</div>
 						@endif
 
